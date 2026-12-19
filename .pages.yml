@@ -1,0 +1,122 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+  rename: safe
+
+content:
+  - name: writing
+    label: Writing
+    icon: QuillWrite01
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    create:
+      label: New piece
+    view:
+      fields: [title, date, published]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: subtitle
+        label: Subtitle (optional)
+        type: string
+        description: A short line shown under the title.
+      - name: published
+        label: Show on site
+        type: boolean
+        default: true
+        description: Turn this off to keep the piece as a hidden draft. Drafts are still visible to anyone who browses your GitHub repository.
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: notes
+    label: Notes
+    icon: Note01
+    type: collection
+    path: _notes
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    create:
+      label: New note
+    view:
+      fields: [date, body, published]
+      primary: date
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: date
+        label: Date
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: published
+        label: Show on site
+        type: boolean
+        default: true
+      - name: body
+        label: Note
+        type: rich-text
+      - name: images
+        label: Photos (optional)
+        type: image
+        description: Up to 9 photos, shown under the note.
+        options:
+          multiple:
+            max: 9
+
+  - name: profile
+    label: Profile
+    icon: UserCircle
+    type: file
+    path: _data/profile.yml
+    operations:
+      delete: false
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+        description: Shown on the home page, at the top of every page and in the browser tab.
+      - name: avatar
+        label: Avatar
+        type: image
+        description: A square picture works best.
+      - name: bio
+        label: Bio
+        type: text
+      - name: lines
+        label: Lines under the bio
+        type: text
+        description: Each line you type here shows as its own line on the home page.
+      - name: contacts
+        label: Contacts
+        type: object
+        description: Leave **Link** empty and the item becomes click-to-copy (good for WeChat).
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: value
+            label: What to show
+            type: string
+          - name: link
+            label: Link (optional)
+            type: string
