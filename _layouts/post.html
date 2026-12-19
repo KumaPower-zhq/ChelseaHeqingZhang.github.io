@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.subtitle and page.subtitle != "" %}<p class="post-subtitle">{{ page.subtitle }}</p>{% endif %}
+    <time class="post-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+  </header>
+  <div class="prose">
+{{ content }}
+  </div>
+  <p class="end-mark" aria-hidden="true">&#8258;</p>
+</article>
+{% if page.previous or page.next %}
+<nav class="post-nav" aria-label="More writing">
+  {% if page.previous %}<a class="older" href="{{ page.previous.url | relative_url }}"><span class="nav-label">&larr; Older</span>{{ page.previous.title }}</a>{% endif %}
+  {% if page.next %}<a class="newer" href="{{ page.next.url | relative_url }}"><span class="nav-label">Newer &rarr;</span>{{ page.next.title }}</a>{% endif %}
+</nav>
+{% endif %}

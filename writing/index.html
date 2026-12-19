@@ -1,0 +1,26 @@
+---
+layout: default
+title: Writing
+---
+<h1 class="page-title">Writing</h1>
+{% if site.posts.size > 0 %}
+<ol class="archive">
+  {% assign prev_year = "" %}
+  {% for post in site.posts %}
+  {% assign year = post.date | date: "%Y" %}
+  {% if year != prev_year %}
+  <li class="archive-year">{{ year }}</li>
+  {% assign prev_year = year %}
+  {% endif %}
+  <li class="archive-item">
+    <a href="{{ post.url | relative_url }}">
+      <span class="entry-title">{{ post.title }}</span>
+      {% if post.subtitle and post.subtitle != "" %}<span class="entry-sub">{{ post.subtitle }}</span>{% endif %}
+    </a>
+    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d" }}</time>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p class="empty">Nothing here yet.</p>
+{% endif %}

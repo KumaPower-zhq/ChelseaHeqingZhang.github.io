@@ -1,0 +1,13 @@
+---
+layout: default
+title: Notes
+---
+<h1 class="page-title">Notes</h1>
+{% assign notes = site.notes | reverse %}
+{% if notes.size > 0 %}
+<div class="notes">
+  {% for note in notes %}{% include note-item.html note=note %}{% endfor %}
+</div>
+{% else %}
+<p class="empty">Nothing here yet.</p>
+{% endif %}
