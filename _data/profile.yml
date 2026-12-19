@@ -1,13 +1,19 @@
 name: Kuma Power
 avatar: /assets/uploads/avatar.jpg
-bio: An undergraduate at a business school in Hong Kong, though my heart mostly belongs to literature, music, and history. This is where I keep my writing and the thoughts I don't want to lose.
-lines: |-
-  这些文字大多是写给自己的，敝帚自珍胪列在此
-  谢谢你走到这里，蓬门今始为君开
+bio: |-
+  An undergraduate at a business school in Hong Kong.
+
+  Interest：literature, music, mathematics and history. 
+
+  This is where I keep my writing and the thoughts I don't want to lose.
+
+  这里是一些我写过的东西......敝帚自珍胪列在此
+
+  蓬门今始为君开！
+lines: "\n"
 contacts:
   - label: WeChat
     value: Kuma_Power__
-    link: ''
   - label: Instagram
-    value: '@weirdfishes_zhq'
+    value: "@weirdfishes_zhq"
     link: https://www.instagram.com/weirdfishes_zhq/
