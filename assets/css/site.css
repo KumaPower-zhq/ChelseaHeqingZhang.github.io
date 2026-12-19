@@ -225,7 +225,7 @@ button.copy.copied .copy-hint { color: var(--accent); }
 .hero-photo { justify-self: end; }
 .photo-frame { position: relative; width: 18.75rem; }
 .photo-frame::before {
-  content: "";
+  content: none;
   position: absolute;
   inset: 1rem -1rem -1rem 1rem;
   border: 1.5px solid var(--accent-soft);
