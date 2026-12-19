@@ -1,10 +1,12 @@
 {% assign n = include.note %}
 <article class="note">
   <a class="note-date" href="{{ n.url | relative_url }}"><time datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: "%b %-d, %Y" }}</time></a>
-  <div class="note-body prose">{{ n.content }}</div>
-  {% if n.images and n.images.size > 0 %}
-  <div class="note-photos count-{{ n.images.size }}">
-    {% for img in n.images %}<a href="{{ img | relative_url }}"><img src="{{ img | relative_url }}" alt="" loading="lazy"></a>{% endfor %}
+  <div class="note-main">
+    <div class="note-body prose">{{ n.content }}</div>
+    {% if n.images and n.images.size > 0 %}
+    <div class="note-photos count-{{ n.images.size }}">
+      {% for img in n.images %}<a href="{{ img | relative_url }}"><img src="{{ img | relative_url }}" alt="" loading="lazy"></a>{% endfor %}
+    </div>
+    {% endif %}
   </div>
-  {% endif %}
 </article>

@@ -1,15 +1,17 @@
 ---
 layout: default
 ---
-<article class="note note-single">
-  <a class="back-link" href="{{ '/notes/' | relative_url }}">&larr; All notes</a>
-  <time class="note-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-  <div class="note-body prose">
+<article class="wrap">
+  <div class="article-col note-single">
+    <a class="back-link" href="{{ '/notes/' | relative_url }}">&larr; Notes</a>
+    <time class="article-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+    <div class="prose note-body">
 {{ content }}
+    </div>
+    {% if page.images and page.images.size > 0 %}
+    <div class="note-photos count-{{ page.images.size }}">
+      {% for img in page.images %}<a href="{{ img | relative_url }}"><img src="{{ img | relative_url }}" alt="" loading="lazy"></a>{% endfor %}
+    </div>
+    {% endif %}
   </div>
-  {% if page.images and page.images.size > 0 %}
-  <div class="note-photos count-{{ page.images.size }}">
-    {% for img in page.images %}<a href="{{ img | relative_url }}"><img src="{{ img | relative_url }}" alt="" loading="lazy"></a>{% endfor %}
-  </div>
-  {% endif %}
 </article>

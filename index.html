@@ -2,72 +2,66 @@
 layout: default
 ---
 {% assign profile = site.data.profile %}
-<section class="intro">
-  <div class="intro-avatar">
-    {% if profile.avatar and profile.avatar != "" %}
-    <img src="{{ profile.avatar | relative_url }}" alt="{{ profile.name | escape }}" width="132" height="132">
-    {% else %}
-    <span class="avatar-fallback" aria-hidden="true">{{ profile.name | slice: 0 }}</span>
+<section class="wrap hero">
+  <div class="hero-text">
+    <h1 class="hero-name">{{ profile.name }}</h1>
+    {% if profile.bio and profile.bio != "" %}<p class="hero-bio">{{ profile.bio | escape }}</p>{% endif %}
+    {% if profile.lines and profile.lines != "" %}
+    <p class="hero-lines" lang="zh">{{ profile.lines | strip | escape | newline_to_br }}</p>
+    {% endif %}
+    {% if profile.contacts %}
+    <ul class="contacts">
+      {% for c in profile.contacts %}
+      <li>
+        <span class="contact-label">{{ c.label }}</span>
+        {% if c.link and c.link != "" %}
+        <a class="contact-value" href="{{ c.link }}" rel="me noopener" target="_blank">{{ c.value }}<span class="contact-arrow" aria-hidden="true">&nearr;</span></a>
+        {% else %}
+        <button type="button" class="copy contact-value" data-copy="{{ c.value | escape }}" title="Click to copy">{{ c.value }}<span class="copy-hint">copy</span></button>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
     {% endif %}
   </div>
-  <div class="intro-text">
-    <h1 class="intro-name">{{ profile.name }}</h1>
-    {% if profile.bio and profile.bio != "" %}<p class="intro-bio">{{ profile.bio | escape }}</p>{% endif %}
+  <div class="hero-photo">
+    <div class="photo-frame">
+      {% if profile.avatar and profile.avatar != "" %}
+      <img src="{{ profile.avatar | relative_url }}" alt="{{ profile.name | escape }}" width="300" height="300">
+      {% else %}
+      <span class="avatar-fallback" aria-hidden="true">{{ profile.name | slice: 0 }}</span>
+      {% endif %}
+    </div>
   </div>
-</section>
-
-{% if profile.lines and profile.lines != "" %}
-<p class="epigraph" lang="zh">{{ profile.lines | strip | escape | newline_to_br }}</p>
-{% endif %}
-
-{% if profile.contacts %}
-<ul class="contacts">
-  {% for c in profile.contacts %}
-  <li>
-    <span class="contact-label">{{ c.label }}</span>
-    {% if c.link and c.link != "" %}
-    <a href="{{ c.link }}" rel="me noopener" target="_blank">{{ c.value }}</a>
-    {% else %}
-    <button type="button" class="copy" data-copy="{{ c.value | escape }}" title="Click to copy">{{ c.value }}<span class="copy-hint">copy</span></button>
-    {% endif %}
-  </li>
-  {% endfor %}
-</ul>
-{% endif %}
-
-<section class="home-section" aria-labelledby="home-writing">
-  <div class="section-head">
-    <h2 id="home-writing">Writing</h2>
-    {% if site.posts.size > 5 %}<a href="{{ '/writing/' | relative_url }}">All writing &rarr;</a>{% endif %}
-  </div>
-  {% if site.posts.size > 0 %}
-  <ul class="entries">
-    {% for post in site.posts limit: 5 %}
-    <li>
-      <a href="{{ post.url | relative_url }}">
-        <span class="entry-title">{{ post.title }}</span>
-        {% if post.subtitle and post.subtitle != "" %}<span class="entry-sub">{{ post.subtitle }}</span>{% endif %}
-      </a>
-      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-    </li>
-    {% endfor %}
-  </ul>
-  {% else %}
-  <p class="empty">Nothing here yet.</p>
-  {% endif %}
 </section>
 
 {% assign notes = site.notes | reverse %}
-<section class="home-section" aria-labelledby="home-notes">
-  <div class="section-head">
-    <h2 id="home-notes">Notes</h2>
-    {% if notes.size > 3 %}<a href="{{ '/notes/' | relative_url }}">All notes &rarr;</a>{% endif %}
-  </div>
-  {% if notes.size > 0 %}
-  <div class="notes">
-    {% for note in notes limit: 3 %}{% include note-item.html note=note %}{% endfor %}
-  </div>
-  {% else %}
-  <p class="empty">Nothing here yet.</p>
-  {% endif %}
-</section>
+<div class="wrap home-grid">
+  <section class="home-writing" aria-labelledby="home-writing">
+    <div class="section-head">
+      <h2 id="home-writing">Writing</h2>
+      {% if site.posts.size > 0 %}<a class="section-link" href="{{ '/writing/' | relative_url }}">All writing &rarr;</a>{% endif %}
+    </div>
+    {% if site.posts.size > 0 %}
+    <ol class="post-list">
+      {% for post in site.posts limit: 6 %}{% include post-row.html post=post %}{% endfor %}
+    </ol>
+    {% else %}
+    <p class="empty">Nothing here yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="home-notes" aria-labelledby="home-notes">
+    <div class="section-head">
+      <h2 id="home-notes">Notes</h2>
+      {% if notes.size > 0 %}<a class="section-link" href="{{ '/notes/' | relative_url }}">All notes &rarr;</a>{% endif %}
+    </div>
+    {% if notes.size > 0 %}
+    <div class="notes-list">
+      {% for note in notes limit: 4 %}{% include note-item.html note=note %}{% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">Nothing here yet.</p>
+    {% endif %}
+  </section>
+</div>

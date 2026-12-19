@@ -2,12 +2,18 @@
 layout: default
 title: Notes
 ---
-<h1 class="page-title">Notes</h1>
 {% assign notes = site.notes | reverse %}
-{% if notes.size > 0 %}
-<div class="notes">
-  {% for note in notes %}{% include note-item.html note=note %}{% endfor %}
+<div class="wrap page-head">
+  <h1 class="page-title">Notes</h1>
+  <p class="page-count">{% if notes.size == 1 %}1 note{% else %}{{ notes.size }} notes{% endif %}</p>
 </div>
+
+<div class="wrap">
+{% if notes.size > 0 %}
+  <div class="notes-feed">
+    {% for note in notes %}{% include note-item.html note=note %}{% endfor %}
+  </div>
 {% else %}
-<p class="empty">Nothing here yet.</p>
+  <p class="empty">Nothing here yet.</p>
 {% endif %}
+</div>

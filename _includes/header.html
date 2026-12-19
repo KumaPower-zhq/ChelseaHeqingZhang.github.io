@@ -1,7 +1,10 @@
 <header class="site-header">
-  <a class="site-name" href="{{ '/' | relative_url }}">{{ profile.name }}</a>
-  <nav class="site-nav" aria-label="Main">
-    <a href="{{ '/writing/' | relative_url }}"{% if page.url contains '/writing/' %} aria-current="page"{% endif %}>Writing</a>
-    <a href="{{ '/notes/' | relative_url }}"{% if page.url contains '/notes/' %} aria-current="page"{% endif %}>Notes</a>
-  </nav>
+  <div class="wrap header-inner">
+    <a class="site-name" href="{{ '/' | relative_url }}">{{ profile.name }}</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/writing/' | relative_url }}"{% if page.url contains '/writing/' %} aria-current="page"{% endif %}>Writing</a>
+      <a href="{{ '/notes/' | relative_url }}"{% if page.url contains '/notes/' %} aria-current="page"{% endif %}>Notes</a>
+    </nav>
+  </div>
 </header>

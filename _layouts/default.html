@@ -4,14 +4,12 @@
 <head>
 {% include head.html %}
 </head>
-<body id="top"{% if page.url == "/" %} class="is-home"{% endif %}>
-<div class="page">
+<body id="top">
 {% include header.html %}
 <main id="main">
 {{ content }}
 </main>
 {% include footer.html %}
-</div>
 <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 </body>
 </html>

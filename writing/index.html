@@ -2,25 +2,27 @@
 layout: default
 title: Writing
 ---
-<h1 class="page-title">Writing</h1>
+<div class="wrap page-head">
+  <h1 class="page-title">Writing</h1>
+  <p class="page-count">{% if site.posts.size == 1 %}1 piece{% else %}{{ site.posts.size }} pieces{% endif %}</p>
+</div>
+
+<div class="wrap archive">
 {% if site.posts.size > 0 %}
-<ol class="archive">
   {% assign prev_year = "" %}
   {% for post in site.posts %}
-  {% assign year = post.date | date: "%Y" %}
-  {% if year != prev_year %}
-  <li class="archive-year">{{ year }}</li>
-  {% assign prev_year = year %}
-  {% endif %}
-  <li class="archive-item">
-    <a href="{{ post.url | relative_url }}">
-      <span class="entry-title">{{ post.title }}</span>
-      {% if post.subtitle and post.subtitle != "" %}<span class="entry-sub">{{ post.subtitle }}</span>{% endif %}
-    </a>
-    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d" }}</time>
-  </li>
+    {% assign year = post.date | date: "%Y" %}
+    {% if year != prev_year %}
+      {% unless forloop.first %}</ol></section>{% endunless %}
+      <section class="year-group">
+        <h2 class="year-label">{{ year }}</h2>
+        <ol class="post-list">
+      {% assign prev_year = year %}
+    {% endif %}
+    {% include post-row.html post=post short="yes" %}
+    {% if forloop.last %}</ol></section>{% endif %}
   {% endfor %}
-</ol>
 {% else %}
-<p class="empty">Nothing here yet.</p>
+  <p class="empty">Nothing here yet.</p>
 {% endif %}
+</div>
