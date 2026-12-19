@@ -1,12 +1,11 @@
 name: Kuma Power
 avatar: /assets/uploads/avatar.jpg
-bio: |-
+lines: |
   一些我写过的东西......敝帚自珍胪列在此
 
   蓬门今始为君开！
 
   Interest：literature, music, mathematics and history. 
-lines: "\n"
 contacts:
   - label: WeChat
     value: Kuma_Power__
