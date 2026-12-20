@@ -15,7 +15,7 @@ layout: default
 {% assign nt_id = page.url | split: "/" | last %}
 <article class="wrap">
   <div class="article-col note-single">
-    <a class="back-link" data-back href="{{ '/notes/' | relative_url }}#note-{{ nt_id }}">{% include t.html zh="← 全部札记" en="← All notes" %}</a>
+    <a class="back-link" data-back href="{{ '/notes/' | relative_url }}#note-{{ nt_id }}">&larr; Notes</a>
     <time class="article-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include t.html zh=nt_d_zh en=nt_d_en %}</time>
     {% if nt_has_en %}
     <div class="prose note-body" data-show="zh">

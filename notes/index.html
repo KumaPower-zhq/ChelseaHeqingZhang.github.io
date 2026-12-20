@@ -1,7 +1,6 @@
 ---
 layout: default
-title: 札记
-title_en: Notes
+title: Notes
 list: true
 ---
 {% assign notes = site.notes | reverse %}
@@ -9,7 +8,7 @@ list: true
 {% capture nn_zh %}共 {{ nn }} 条{% endcapture %}
 {% capture nn_en %}{% if nn == 1 %}1 note{% else %}{{ nn }} notes{% endif %}{% endcapture %}
 <div class="wrap page-head">
-  <h1 class="page-title">{% include t.html zh="札记" en="Notes" %}</h1>
+  <h1 class="page-title">Notes</h1>
   <p class="page-count">{% include t.html zh=nn_zh en=nn_en %}</p>
 </div>
 

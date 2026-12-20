@@ -21,8 +21,8 @@
 {% if page.collection == "notes" %}
   {% assign hd_d_zh = page.date | date: "%Y年%-m月%-d日" %}
   {% assign hd_d_en = page.date | date: "%b %-d, %Y" %}
-  {% assign t_zh = "札记 · " | append: hd_d_zh | append: " · " | append: profile.name %}
-  {% assign t_en = "Note · " | append: hd_d_en | append: " · " | append: profile.name %}
+  {% assign t_zh = "Notes · " | append: hd_d_zh | append: " · " | append: profile.name %}
+  {% assign t_en = "Notes · " | append: hd_d_en | append: " · " | append: profile.name %}
 {% elsif page.title %}
   {% assign hd_base_zh = page.title %}
   {% if page.zh.title and page.zh.title != "" %}{% assign hd_base_zh = page.zh.title %}{% endif %}

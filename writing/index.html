@@ -1,14 +1,13 @@
 ---
 layout: default
-title: 文章
-title_en: Writing
+title: Writing
 list: true
 ---
 {% assign wc = site.posts.size %}
 {% capture wc_zh %}共 {{ wc }} 篇{% endcapture %}
 {% capture wc_en %}{% if wc == 1 %}1 piece{% else %}{{ wc }} pieces{% endif %}{% endcapture %}
 <div class="wrap page-head">
-  <h1 class="page-title">{% include t.html zh="文章" en="Writing" %}</h1>
+  <h1 class="page-title">Writing</h1>
   <p class="page-count">{% include t.html zh=wc_zh en=wc_en %}</p>
 </div>
 

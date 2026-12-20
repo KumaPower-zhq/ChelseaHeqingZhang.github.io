@@ -56,15 +56,15 @@ list: true
 <div class="wrap home-grid">
   <section class="home-writing" aria-labelledby="home-writing">
     <div class="section-head">
-      <h2 id="home-writing">{% include t.html zh="文章" en="Writing" %}</h2>
-      {% if site.posts.size > 0 %}<a class="section-link" href="{{ '/writing/' | relative_url }}">{% include t.html zh="全部文章 →" en="All writing →" %}</a>{% endif %}
+      <h2 id="home-writing">Writing</h2>
+      {% if site.posts.size > 0 %}<a class="section-link" href="{{ '/writing/' | relative_url }}">{% include t.html zh="查看全部 →" en="See all →" %}</a>{% endif %}
     </div>
     {% if site.posts.size > 0 %}
     <ol class="post-list compact">
       {% for post in site.posts limit: 20 %}{% include post-row.html post=post %}{% endfor %}
     </ol>
     {% if site.posts.size > 20 %}
-    <a class="list-more" href="{{ '/writing/' | relative_url }}">{% include t.html zh="查看全部文章 →" en="See all writing →" %}</a>
+    <a class="list-more" href="{{ '/writing/' | relative_url }}">{% include t.html zh="查看全部 →" en="See all →" %}</a>
     {% endif %}
     {% else %}
     <p class="empty">{% include t.html zh="这里还空着。" en="Nothing here yet." %}</p>
@@ -73,8 +73,8 @@ list: true
 
   <section class="home-notes" aria-labelledby="home-notes">
     <div class="section-head">
-      <h2 id="home-notes">{% include t.html zh="札记" en="Notes" %}</h2>
-      {% if notes.size > 0 %}<a class="section-link" href="{{ '/notes/' | relative_url }}">{% include t.html zh="全部札记 →" en="All notes →" %}</a>{% endif %}
+      <h2 id="home-notes">Notes</h2>
+      {% if notes.size > 0 %}<a class="section-link" href="{{ '/notes/' | relative_url }}">{% include t.html zh="查看全部 →" en="See all →" %}</a>{% endif %}
     </div>
     {% if notes.size > 0 %}
     <ol class="note-list">

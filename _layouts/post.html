@@ -20,7 +20,7 @@ layout: default
 <article class="wrap">
   <div class="article-col">
     <header class="article-head">
-      <a class="back-link" data-back href="{{ '/writing/' | relative_url }}#post-{{ a_id }}">{% include t.html zh="← 全部文章" en="← All writing" %}</a>
+      <a class="back-link" data-back href="{{ '/writing/' | relative_url }}#post-{{ a_id }}">&larr; Writing</a>
       <h1 class="article-title">{% include t.html zh=a_title_zh en=a_title_en %}</h1>
       {% if a_sub_zh and a_sub_zh != "" %}<p class="article-subtitle">{% include t.html zh=a_sub_zh en=a_sub_en %}</p>{% endif %}
       <time class="article-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include t.html zh=a_d_zh en=a_d_en %}</time>
