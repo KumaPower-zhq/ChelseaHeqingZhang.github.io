@@ -41,6 +41,34 @@ content:
       - name: body
         label: Text
         type: rich-text
+      - name: en
+        label: English version 英文版
+        type: object
+        description: 正文是中文时，在这里写英文版，访客点 EN 时显示。不写的话，EN 下显示原文并注明还没有英文版。
+        fields:
+          - name: title
+            label: English title
+            type: string
+          - name: subtitle
+            label: English subtitle
+            type: string
+          - name: body
+            label: English text
+            type: rich-text
+      - name: zh
+        label: 中文版（只有原文是英文时才需要）
+        type: object
+        description: 如果这篇是用英文写的，在这里写中文版，访客点"简"或"繁"时显示。繁体会自动转换，不用另写。
+        fields:
+          - name: title
+            label: 中文标题
+            type: string
+          - name: subtitle
+            label: 中文副标题
+            type: string
+          - name: body
+            label: 中文正文
+            type: rich-text
 
   - name: notes
     label: Notes
@@ -77,6 +105,22 @@ content:
         options:
           multiple:
             max: 9
+      - name: en
+        label: English version 英文版
+        type: object
+        description: 内容是中文时，在这里写英文版，访客点 EN 时显示。不写就显示原文。
+        fields:
+          - name: body
+            label: English text
+            type: rich-text
+      - name: zh
+        label: 中文版（只有原文是英文时才需要）
+        type: object
+        description: 如果这条是用英文写的，在这里写中文版。繁体会自动转换。
+        fields:
+          - name: body
+            label: 中文内容
+            type: rich-text
 
   - name: profile
     label: Profile
@@ -120,3 +164,25 @@ content:
           - name: link
             label: Link (optional)
             type: string
+      - name: en
+        label: English version 英文版
+        type: object
+        description: 访客点 EN 时显示。哪一栏原本就是英文，就不用填那一栏。
+        fields:
+          - name: bio
+            label: Bio in English
+            type: text
+          - name: lines
+            label: Lines under the bio, in English
+            type: text
+      - name: zh
+        label: 中文版
+        type: object
+        description: 访客点"简"或"繁"时显示。哪一栏原本就是中文，就不用填那一栏。繁体会自动转换。
+        fields:
+          - name: bio
+            label: 中文简介
+            type: text
+          - name: lines
+            label: 简介下面那几行（中文）
+            type: text
