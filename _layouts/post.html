@@ -1,25 +1,59 @@
 ---
 layout: default
 ---
+{% capture img_src %}src="{{ site.baseurl }}/assets/{% endcapture %}
+{% capture img_href %}href="{{ site.baseurl }}/assets/{% endcapture %}
+{% assign a_title_zh = page.title %}{% if page.zh.title and page.zh.title != "" %}{% assign a_title_zh = page.zh.title %}{% endif %}
+{% assign a_title_en = page.title %}{% if page.en.title and page.en.title != "" %}{% assign a_title_en = page.en.title %}{% endif %}
+{% assign a_sub_zh = page.subtitle %}{% if page.zh.subtitle and page.zh.subtitle != "" %}{% assign a_sub_zh = page.zh.subtitle %}{% endif %}
+{% assign a_sub_en = page.subtitle %}{% if page.en.subtitle and page.en.subtitle != "" %}{% assign a_sub_en = page.en.subtitle %}{% endif %}
+{% if page.zh.body and page.zh.body != "" %}{% assign a_body_zh = page.zh.body | markdownify %}{% else %}{% assign a_body_zh = content %}{% endif %}
+{% assign a_body_zh = a_body_zh | replace: 'src="/assets/', img_src | replace: 'href="/assets/', img_href %}
+{% assign a_has_en = false %}
+{% if page.en.body and page.en.body != "" %}
+  {% assign a_has_en = true %}
+  {% assign a_body_en = page.en.body | markdownify | replace: 'src="/assets/', img_src | replace: 'href="/assets/', img_href %}
+{% endif %}
+{% assign a_d_zh = page.date | date: "%Y年%-m月%-d日" %}
+{% assign a_d_en = page.date | date: "%B %-d, %Y" %}
+{% assign a_id = page.url | split: "/" | last %}
 <article class="wrap">
   <div class="article-col">
     <header class="article-head">
-      <a class="back-link" href="{{ '/writing/' | relative_url }}">&larr; Writing</a>
-      <h1 class="article-title">{{ page.title }}</h1>
-      {% if page.subtitle and page.subtitle != "" %}<p class="article-subtitle">{{ page.subtitle }}</p>{% endif %}
-      <time class="article-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <a class="back-link" data-back href="{{ '/writing/' | relative_url }}#post-{{ a_id }}">{% include t.html zh="← 全部文章" en="← All writing" %}</a>
+      <h1 class="article-title">{% include t.html zh=a_title_zh en=a_title_en %}</h1>
+      {% if a_sub_zh and a_sub_zh != "" %}<p class="article-subtitle">{% include t.html zh=a_sub_zh en=a_sub_en %}</p>{% endif %}
+      <time class="article-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include t.html zh=a_d_zh en=a_d_en %}</time>
     </header>
-    <div class="prose article-body">
-{{ content }}
+    {% if a_has_en %}
+    <div class="prose article-body" data-show="zh">
+{{ a_body_zh }}
     </div>
+    <div class="prose article-body" data-show="en" lang="en">
+{{ a_body_en }}
+    </div>
+    {% else %}
+    <p class="untranslated" data-show="en" lang="en">This piece hasn't been translated into English yet, so the original is shown below.</p>
+    <div class="prose article-body">
+{{ a_body_zh }}
+    </div>
+    {% endif %}
     <div class="article-end" aria-hidden="true">&middot; &middot; &middot;</div>
   </div>
 </article>
 {% if page.previous or page.next %}
 <nav class="wrap" aria-label="More writing">
   <div class="article-col article-nav">
-    {% if page.previous %}<a class="older" href="{{ page.previous.url | relative_url }}"><span class="nav-label">&larr; Older</span><span class="nav-title">{{ page.previous.title }}</span></a>{% endif %}
-    {% if page.next %}<a class="newer" href="{{ page.next.url | relative_url }}"><span class="nav-label">Newer &rarr;</span><span class="nav-title">{{ page.next.title }}</span></a>{% endif %}
+    {% if page.previous %}
+      {% assign pv_zh = page.previous.title %}{% if page.previous.zh.title and page.previous.zh.title != "" %}{% assign pv_zh = page.previous.zh.title %}{% endif %}
+      {% assign pv_en = page.previous.title %}{% if page.previous.en.title and page.previous.en.title != "" %}{% assign pv_en = page.previous.en.title %}{% endif %}
+      <a class="older" href="{{ page.previous.url | relative_url }}"><span class="nav-label">{% include t.html zh="← 上一篇" en="← Older" %}</span><span class="nav-title">{% include t.html zh=pv_zh en=pv_en %}</span></a>
+    {% endif %}
+    {% if page.next %}
+      {% assign nx_zh = page.next.title %}{% if page.next.zh.title and page.next.zh.title != "" %}{% assign nx_zh = page.next.zh.title %}{% endif %}
+      {% assign nx_en = page.next.title %}{% if page.next.en.title and page.next.en.title != "" %}{% assign nx_en = page.next.en.title %}{% endif %}
+      <a class="newer" href="{{ page.next.url | relative_url }}"><span class="nav-label">{% include t.html zh="下一篇 →" en="Newer →" %}</span><span class="nav-title">{% include t.html zh=nx_zh en=nx_en %}</span></a>
+    {% endif %}
   </div>
 </nav>
 {% endif %}

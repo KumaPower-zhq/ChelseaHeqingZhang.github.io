@@ -1,9 +1,10 @@
 ---
 layout: default
-title: Not found
+title: 找不到页面
+title_en: Not found
 permalink: /404.html
 ---
 <div class="wrap page-head">
-  <h1 class="page-title">Lost in the stacks</h1>
-  <p class="page-count">This page doesn't exist, or no longer does. <a href="{{ '/' | relative_url }}">Back to the beginning &rarr;</a></p>
+  <h1 class="page-title">{% include t.html zh="这一页走丢了" en="Lost in the stacks" %}</h1>
+  <p class="page-count">{% include t.html zh="这个页面不存在，或者已经被删掉了。" en="This page doesn't exist, or no longer does." %} <a href="{{ '/' | relative_url }}">{% include t.html zh="回到首页 →" en="Back to the beginning →" %}</a></p>
 </div>

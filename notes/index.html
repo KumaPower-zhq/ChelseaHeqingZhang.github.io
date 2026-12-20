@@ -1,19 +1,29 @@
 ---
 layout: default
-title: Notes
+title: 札记
+title_en: Notes
+list: true
 ---
 {% assign notes = site.notes | reverse %}
+{% assign nn = notes.size %}
+{% capture nn_zh %}共 {{ nn }} 条{% endcapture %}
+{% capture nn_en %}{% if nn == 1 %}1 note{% else %}{{ nn }} notes{% endif %}{% endcapture %}
 <div class="wrap page-head">
-  <h1 class="page-title">Notes</h1>
-  <p class="page-count">{% if notes.size == 1 %}1 note{% else %}{{ notes.size }} notes{% endif %}</p>
+  <h1 class="page-title">{% include t.html zh="札记" en="Notes" %}</h1>
+  <p class="page-count">{% include t.html zh=nn_zh en=nn_en %}</p>
 </div>
 
-<div class="wrap">
+<div class="wrap notes-page">
 {% if notes.size > 0 %}
-  <div class="notes-feed">
-    {% for note in notes %}{% include note-item.html note=note %}{% endfor %}
-  </div>
+  <ol class="note-list wide" data-paginate="20">
+    {% for note in notes %}
+      {% if forloop.index > 20 %}{% include note-card.html note=note len=140 extra="yes" %}{% else %}{% include note-card.html note=note len=140 %}{% endif %}
+    {% endfor %}
+  </ol>
+  {% if notes.size > 20 %}
+  <button type="button" class="show-more" data-show-more>{% include t.html zh="显示更多" en="Show more" %}</button>
+  {% endif %}
 {% else %}
-  <p class="empty">Nothing here yet.</p>
+  <p class="empty">{% include t.html zh="这里还空着。" en="Nothing here yet." %}</p>
 {% endif %}
 </div>

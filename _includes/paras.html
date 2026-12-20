@@ -1,0 +1,1 @@
+{% assign paras_list = include.text | strip | escape | newline_to_br | split: "<br />" %}{% for para in paras_list %}{% assign para_s = para | strip %}{% if para_s != "" %}<p>{{ para_s }}</p>{% endif %}{% endfor %}

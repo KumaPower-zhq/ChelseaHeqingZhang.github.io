@@ -1,0 +1,1 @@
+{% if include.en == nil or include.en == "" or include.en == include.zh %}{{ include.zh }}{% else %}<span data-show="zh">{{ include.zh }}</span><span data-show="en" lang="en">{{ include.en }}</span>{% endif %}

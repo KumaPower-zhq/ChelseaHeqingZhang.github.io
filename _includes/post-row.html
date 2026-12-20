@@ -1,8 +1,18 @@
 {% assign p = include.post %}
-<li class="post-row">
-  <time class="post-row-date" datetime="{{ p.date | date: '%Y-%m-%d' }}">{% if include.short %}{{ p.date | date: "%b %-d" }}{% else %}{{ p.date | date: "%b %-d, %Y" }}{% endif %}</time>
+{% assign pr_title_zh = p.title %}{% if p.zh.title and p.zh.title != "" %}{% assign pr_title_zh = p.zh.title %}{% endif %}
+{% assign pr_title_en = p.title %}{% if p.en.title and p.en.title != "" %}{% assign pr_title_en = p.en.title %}{% endif %}
+{% assign pr_sub_zh = p.subtitle %}{% if p.zh.subtitle and p.zh.subtitle != "" %}{% assign pr_sub_zh = p.zh.subtitle %}{% endif %}
+{% assign pr_sub_en = p.subtitle %}{% if p.en.subtitle and p.en.subtitle != "" %}{% assign pr_sub_en = p.en.subtitle %}{% endif %}
+{% if include.short %}
+  {% assign pr_d_zh = p.date | date: "%-m月%-d日" %}{% assign pr_d_en = p.date | date: "%b %-d" %}
+{% else %}
+  {% assign pr_d_zh = p.date | date: "%Y年%-m月%-d日" %}{% assign pr_d_en = p.date | date: "%b %-d, %Y" %}
+{% endif %}
+{% assign pr_id = p.url | split: "/" | last %}
+<li class="post-row" id="post-{{ pr_id }}">
+  <time class="post-row-date" datetime="{{ p.date | date: '%Y-%m-%d' }}">{% include t.html zh=pr_d_zh en=pr_d_en %}</time>
   <div class="post-row-main">
-    <a class="post-row-title" href="{{ p.url | relative_url }}">{{ p.title }}</a>
-    {% if p.subtitle and p.subtitle != "" %}<p class="post-row-sub">{{ p.subtitle }}</p>{% endif %}
+    <a class="post-row-title" href="{{ p.url | relative_url }}">{% include t.html zh=pr_title_zh en=pr_title_en %}</a>
+    {% if pr_sub_zh and pr_sub_zh != "" %}<p class="post-row-sub">{% include t.html zh=pr_sub_zh en=pr_sub_en %}</p>{% endif %}
   </div>
 </li>

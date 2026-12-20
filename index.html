@@ -1,13 +1,30 @@
 ---
 layout: default
+list: true
 ---
 {% assign profile = site.data.profile %}
+{% assign bio_zh = profile.bio %}{% if profile.zh.bio and profile.zh.bio != "" %}{% assign bio_zh = profile.zh.bio %}{% endif %}
+{% assign bio_en = profile.bio %}{% if profile.en.bio and profile.en.bio != "" %}{% assign bio_en = profile.en.bio %}{% endif %}
+{% assign lines_zh = profile.lines %}{% if profile.zh.lines and profile.zh.lines != "" %}{% assign lines_zh = profile.zh.lines %}{% endif %}
+{% assign lines_en = profile.lines %}{% if profile.en.lines and profile.en.lines != "" %}{% assign lines_en = profile.en.lines %}{% endif %}
 <section class="wrap hero">
   <div class="hero-text">
     <h1 class="hero-name">{{ profile.name }}</h1>
-    {% if profile.bio and profile.bio != "" %}<p class="hero-bio">{{ profile.bio | escape }}</p>{% endif %}
-    {% if profile.lines and profile.lines != "" %}
-    <p class="hero-lines" lang="zh">{{ profile.lines | strip | escape | newline_to_br }}</p>
+    {% if bio_zh and bio_zh != "" %}
+      {% if bio_en == bio_zh %}
+      <div class="hero-bio">{% include paras.html text=bio_zh %}</div>
+      {% else %}
+      <div class="hero-bio" data-show="zh">{% include paras.html text=bio_zh %}</div>
+      <div class="hero-bio" data-show="en" lang="en">{% include paras.html text=bio_en %}</div>
+      {% endif %}
+    {% endif %}
+    {% if lines_zh and lines_zh != "" %}
+      {% if lines_en == lines_zh %}
+      <p class="hero-lines">{{ lines_zh | strip | escape | newline_to_br }}</p>
+      {% else %}
+      <p class="hero-lines" data-show="zh">{{ lines_zh | strip | escape | newline_to_br }}</p>
+      <p class="hero-lines" data-show="en" lang="en">{{ lines_en | strip | escape | newline_to_br }}</p>
+      {% endif %}
     {% endif %}
     {% if profile.contacts %}
     <ul class="contacts">
@@ -17,7 +34,7 @@ layout: default
         {% if c.link and c.link != "" %}
         <a class="contact-value" href="{{ c.link }}" rel="me noopener" target="_blank">{{ c.value }}<span class="contact-arrow" aria-hidden="true">&nearr;</span></a>
         {% else %}
-        <button type="button" class="copy contact-value" data-copy="{{ c.value | escape }}" title="Click to copy">{{ c.value }}<span class="copy-hint">copy</span></button>
+        <button type="button" class="copy contact-value" data-copy="{{ c.value | escape }}">{{ c.value }}<span class="copy-hint"><span class="h-idle">{% include t.html zh="复制" en="copy" %}</span><span class="h-done">{% include t.html zh="已复制" en="copied" %}</span></span></button>
         {% endif %}
       </li>
       {% endfor %}
@@ -39,29 +56,32 @@ layout: default
 <div class="wrap home-grid">
   <section class="home-writing" aria-labelledby="home-writing">
     <div class="section-head">
-      <h2 id="home-writing">Writing</h2>
-      {% if site.posts.size > 0 %}<a class="section-link" href="{{ '/writing/' | relative_url }}">All writing &rarr;</a>{% endif %}
+      <h2 id="home-writing">{% include t.html zh="文章" en="Writing" %}</h2>
+      {% if site.posts.size > 0 %}<a class="section-link" href="{{ '/writing/' | relative_url }}">{% include t.html zh="全部文章 →" en="All writing →" %}</a>{% endif %}
     </div>
     {% if site.posts.size > 0 %}
-    <ol class="post-list">
-      {% for post in site.posts limit: 6 %}{% include post-row.html post=post %}{% endfor %}
+    <ol class="post-list compact">
+      {% for post in site.posts limit: 20 %}{% include post-row.html post=post %}{% endfor %}
     </ol>
+    {% if site.posts.size > 20 %}
+    <a class="list-more" href="{{ '/writing/' | relative_url }}">{% include t.html zh="查看全部文章 →" en="See all writing →" %}</a>
+    {% endif %}
     {% else %}
-    <p class="empty">Nothing here yet.</p>
+    <p class="empty">{% include t.html zh="这里还空着。" en="Nothing here yet." %}</p>
     {% endif %}
   </section>
 
   <section class="home-notes" aria-labelledby="home-notes">
     <div class="section-head">
-      <h2 id="home-notes">Notes</h2>
-      {% if notes.size > 0 %}<a class="section-link" href="{{ '/notes/' | relative_url }}">All notes &rarr;</a>{% endif %}
+      <h2 id="home-notes">{% include t.html zh="札记" en="Notes" %}</h2>
+      {% if notes.size > 0 %}<a class="section-link" href="{{ '/notes/' | relative_url }}">{% include t.html zh="全部札记 →" en="All notes →" %}</a>{% endif %}
     </div>
     {% if notes.size > 0 %}
-    <div class="notes-list">
-      {% for note in notes limit: 4 %}{% include note-item.html note=note %}{% endfor %}
-    </div>
+    <ol class="note-list">
+      {% for note in notes limit: 5 %}{% include note-card.html note=note len=60 %}{% endfor %}
+    </ol>
     {% else %}
-    <p class="empty">Nothing here yet.</p>
+    <p class="empty">{% include t.html zh="这里还空着。" en="Nothing here yet." %}</p>
     {% endif %}
   </section>
 </div>

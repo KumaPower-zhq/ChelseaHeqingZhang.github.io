@@ -1,0 +1,28 @@
+{% assign n = include.note %}
+{% assign nc_len = include.len | default: 80 %}
+{% assign nc_len_en = nc_len | times: 2 %}
+{% assign nc_id = n.url | split: "/" | last %}
+{% if n.zh.body and n.zh.body != "" %}{% assign nc_zh_html = n.zh.body | markdownify %}{% else %}{% assign nc_zh_html = n.content %}{% endif %}
+{% assign nc_zh_plain = nc_zh_html | strip_html | normalize_whitespace | strip %}
+{% if n.en.body and n.en.body != "" %}
+  {% assign nc_en_plain = n.en.body | markdownify | strip_html | normalize_whitespace | strip %}
+{% else %}
+  {% assign nc_en_plain = nc_zh_plain %}
+{% endif %}
+{% assign nc_zh_ex = nc_zh_plain | truncate: nc_len, "…" %}
+{% if nc_en_plain == nc_zh_plain %}{% assign nc_en_ex = nc_zh_ex %}{% else %}{% assign nc_en_ex = nc_en_plain | truncate: nc_len_en, "…" %}{% endif %}
+{% assign nc_more = false %}{% if nc_zh_plain.size > nc_len %}{% assign nc_more = true %}{% endif %}{% if n.images and n.images.size > 0 %}{% assign nc_more = true %}{% endif %}
+{% assign nc_d_zh = n.date | date: "%Y年%-m月%-d日" %}
+{% assign nc_d_en = n.date | date: "%b %-d, %Y" %}
+<li class="note-card{% if include.extra %} is-extra{% endif %}" id="note-{{ nc_id }}">
+  <a class="note-link" href="{{ n.url | relative_url }}">
+    <span class="note-text">
+      <time class="note-date" datetime="{{ n.date | date: '%Y-%m-%d' }}">{% include t.html zh=nc_d_zh en=nc_d_en %}</time>
+      {% if nc_zh_ex != "" %}<span class="note-excerpt">{% include t.html zh=nc_zh_ex en=nc_en_ex %}</span>{% endif %}
+      {% if nc_more %}<span class="note-more">{% include t.html zh="阅读全文 →" en="Read more →" %}</span>{% endif %}
+    </span>
+    {% if n.images and n.images.size > 0 %}
+    <span class="note-thumb"><img src="{{ n.images.first | relative_url }}" alt="" loading="lazy">{% if n.images.size > 1 %}<span class="note-thumb-count">+{{ n.images.size | minus: 1 }}</span>{% endif %}</span>
+    {% endif %}
+  </a>
+</li>

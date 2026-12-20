@@ -1,10 +1,15 @@
 ---
 layout: default
-title: Writing
+title: 文章
+title_en: Writing
+list: true
 ---
+{% assign wc = site.posts.size %}
+{% capture wc_zh %}共 {{ wc }} 篇{% endcapture %}
+{% capture wc_en %}{% if wc == 1 %}1 piece{% else %}{{ wc }} pieces{% endif %}{% endcapture %}
 <div class="wrap page-head">
-  <h1 class="page-title">Writing</h1>
-  <p class="page-count">{% if site.posts.size == 1 %}1 piece{% else %}{{ site.posts.size }} pieces{% endif %}</p>
+  <h1 class="page-title">{% include t.html zh="文章" en="Writing" %}</h1>
+  <p class="page-count">{% include t.html zh=wc_zh en=wc_en %}</p>
 </div>
 
 <div class="wrap archive">
@@ -23,6 +28,6 @@ title: Writing
     {% if forloop.last %}</ol></section>{% endif %}
   {% endfor %}
 {% else %}
-  <p class="empty">Nothing here yet.</p>
+  <p class="empty">{% include t.html zh="这里还空着。" en="Nothing here yet." %}</p>
 {% endif %}
 </div>

@@ -1,10 +1,10 @@
 <!doctype html>
 {% assign profile = site.data.profile %}
-<html lang="{{ site.lang | default: 'en' }}">
+<html lang="zh-Hans">
 <head>
 {% include head.html %}
 </head>
-<body id="top">
+<body id="top"{% if page.list %} data-list{% endif %}>
 {% include header.html %}
 <main id="main">
 {{ content }}
