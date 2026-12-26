@@ -27,15 +27,15 @@ layout: default
     </header>
     {% if a_has_en %}
     <div class="prose article-body" data-show="zh">
-{{ a_body_zh }}
+{% include sized-images.html html=a_body_zh %}
     </div>
     <div class="prose article-body" data-show="en" lang="en">
-{{ a_body_en }}
+{% include sized-images.html html=a_body_en %}
     </div>
     {% else %}
     <p class="untranslated" data-show="en" lang="en">This piece hasn't been translated into English yet, so the original is shown below.</p>
     <div class="prose article-body">
-{{ a_body_zh }}
+{% include sized-images.html html=a_body_zh %}
     </div>
     {% endif %}
     <div class="article-end" aria-hidden="true">&middot; &middot; &middot;</div>

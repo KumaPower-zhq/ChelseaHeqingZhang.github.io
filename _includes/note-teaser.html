@@ -1,0 +1,11 @@
+{%- comment -%} The opening words of a note, for the previous / next links. A photo-only note shows its date. {%- endcomment -%}
+{%- assign nv = include.note -%}
+{%- if nv.zh.body and nv.zh.body != "" -%}{%- assign nv_zh = nv.zh.body | markdownify -%}{%- else -%}{%- assign nv_zh = nv.content | markdownify -%}{%- endif -%}
+{%- assign nv_zh = nv_zh | strip_html | normalize_whitespace | strip -%}
+{%- assign nv_en = nv_zh -%}
+{%- if nv.en.body and nv.en.body != "" -%}{%- assign nv_en = nv.en.body | markdownify | strip_html | normalize_whitespace | strip -%}{%- endif -%}
+{%- if nv_zh == "" -%}{%- assign nv_zh = nv.date | date: "%Y年%-m月%-d日" -%}{%- endif -%}
+{%- if nv_en == "" -%}{%- assign nv_en = nv.date | date: "%B %-d, %Y" -%}{%- endif -%}
+{%- if nv_en == nv_zh -%}{%- assign nv_en = nv_en | truncate: 60, "…" -%}{%- else -%}{%- assign nv_en = nv_en | truncate: 90, "…" -%}{%- endif -%}
+{%- assign nv_zh = nv_zh | truncate: 60, "…" -%}
+{%- include t.html zh=nv_zh en=nv_en -%}

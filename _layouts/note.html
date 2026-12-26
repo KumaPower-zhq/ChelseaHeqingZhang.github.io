@@ -19,14 +19,14 @@ layout: default
     <time class="article-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include t.html zh=nt_d_zh en=nt_d_en %}</time>
     {% if nt_has_en %}
     <div class="prose note-body" data-show="zh">
-{{ nt_zh }}
+{% include sized-images.html html=nt_zh %}
     </div>
     <div class="prose note-body" data-show="en" lang="en">
-{{ nt_en }}
+{% include sized-images.html html=nt_en %}
     </div>
     {% else %}
     <div class="prose note-body">
-{{ nt_zh }}
+{% include sized-images.html html=nt_zh %}
     </div>
     {% endif %}
     {% if page.images and page.images.size > 0 %}
@@ -36,3 +36,15 @@ layout: default
     {% endif %}
   </div>
 </article>
+{% if page.previous or page.next %}
+<nav class="wrap" aria-label="More notes">
+  <div class="article-col article-nav note-nav">
+    {% if page.previous %}
+      <a class="older" href="{{ page.previous.url | relative_url }}"><span class="nav-label">{% include t.html zh="← 上一条" en="← Older" %}</span><span class="nav-title">{% include note-teaser.html note=page.previous %}</span></a>
+    {% endif %}
+    {% if page.next %}
+      <a class="newer" href="{{ page.next.url | relative_url }}"><span class="nav-label">{% include t.html zh="下一条 →" en="Newer →" %}</span><span class="nav-title">{% include note-teaser.html note=page.next %}</span></a>
+    {% endif %}
+  </div>
+</nav>
+{% endif %}

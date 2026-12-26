@@ -1,0 +1,32 @@
+{%- comment -%}
+Picture sizes. In Pages CMS, click a picture, press ALT and type a size such as 50%.
+That percentage (10%–100% of the text column) becomes the picture's width here,
+and it is taken out of the alt text again. Pictures without a size stay as they are.
+{%- endcomment -%}
+{%- assign si_parts = include.html | split: '<img ' -%}
+{%- for si_part in si_parts -%}
+  {%- if forloop.first -%}{{ si_part }}{%- continue -%}{%- endif -%}
+  {%- assign si_tag = si_part | split: '>' | first -%}
+  {%- assign si_alt = si_tag | split: 'alt="' -%}
+  {%- assign si_alt = si_alt[1] | split: '"' | first -%}
+  {%- assign si_words = si_alt | replace: '％', '%' | replace: '|', ' ' | split: ' ' -%}
+  {%- assign si_size = 0 -%}
+  {%- assign si_rest = '' -%}
+  {%- for si_word in si_words -%}
+    {%- assign si_num = si_word | remove: '%' | plus: 0 -%}
+    {%- assign si_check = si_num | append: '%' -%}
+    {%- if si_word == si_check and si_num >= 10 and si_num <= 100 -%}
+      {%- assign si_size = si_num -%}
+    {%- else -%}
+      {%- assign si_rest = si_rest | append: ' ' | append: si_word -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if si_size > 0 -%}
+    {%- assign si_rest = si_rest | strip -%}
+    {%- capture si_old -%}alt="{{ si_alt }}"{%- endcapture -%}
+    {%- capture si_new -%}alt="{{ si_rest }}"{%- endcapture -%}
+    <img data-size="{{ si_size }}" style="--w:{{ si_size }}" {{ si_part | replace_first: si_old, si_new }}
+  {%- else -%}
+    {{ '<img ' }}{{ si_part }}
+  {%- endif -%}
+{%- endfor -%}

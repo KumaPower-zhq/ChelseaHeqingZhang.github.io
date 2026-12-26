@@ -568,6 +568,8 @@ html.js .note-card.is-extra { display: none; }
   color: var(--muted);
 }
 .nav-title { font-family: var(--serif); font-size: 1.15rem; line-height: 1.35; }
+.note-nav a { min-width: 0; }
+.note-nav .nav-title { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
 .note-single { padding-top: 3.25rem; }
 .note-single .article-date { margin-top: 1.4rem; }
@@ -592,6 +594,90 @@ html.js .note-card.is-extra { display: none; }
   background: var(--card);
 }
 .note-photos.count-1 img { aspect-ratio: auto; max-height: 36rem; }
+
+/* Full-screen photo viewer */
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: #f6efe4;
+  background: #181613;
+}
+.viewer::backdrop { background: transparent; }
+.viewer[open] { animation: kp-viewer 0.18s ease-out; }
+@keyframes kp-viewer { from { opacity: 0; } }
+html.viewer-open { overflow: hidden; }
+.viewer-track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.viewer-track::-webkit-scrollbar { display: none; }
+.viewer-slide {
+  flex: 0 0 100%;
+  height: 100%;
+  padding: 4rem 5.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.viewer-slide img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.viewer-count {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  line-height: 3.75rem;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.viewer button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: rgba(246, 239, 228, 0.13);
+  cursor: pointer;
+}
+.viewer button:hover { background: rgba(246, 239, 228, 0.26); }
+.viewer button:focus-visible { outline-color: #f6efe4; border-radius: 50%; }
+.viewer button:disabled { visibility: hidden; }
+.viewer button svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.viewer-close { top: 0.5rem; right: 0.75rem; }
+.viewer-prev,
+.viewer-next { top: calc(50% - 1.375rem); }
+.viewer-prev { left: 1.25rem; }
+.viewer-next { right: 1.25rem; }
+@media (hover: none), (max-width: 640px) {
+  .viewer-slide { padding: 3.75rem 0 1rem; }
+  .viewer .viewer-prev,
+  .viewer .viewer-next { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewer[open] { animation: none; }
+}
 
 /* Long-form text */
 .prose > :first-child { margin-top: 0; }
@@ -620,6 +706,12 @@ html.js .note-card.is-extra { display: none; }
   border-radius: 0.75rem;
 }
 .prose p > img:only-child { margin: 0.5rem auto; }
+/* A picture with a size set in Pages CMS (see _includes/sized-images.html) */
+.prose img[data-size] { width: calc(var(--w) * 1%); max-height: none; }
+@media (max-width: 640px) {
+  /* Phones are narrow, so sized pictures shrink only half as much there */
+  .prose img[data-size] { width: calc(50% + var(--w) * 0.5%); }
+}
 .prose blockquote {
   margin: 1.8rem 0;
   padding: 0.15rem 0 0.15rem 1.3rem;
